@@ -1,6 +1,5 @@
 import math
 import sys
-import heapq
 from collections import Counter
 
 
@@ -12,7 +11,7 @@ def get_lines() -> list[str]:
 
 lines = get_lines()
 items = Counter(lines)
-minheap = [(count, x) for x, count in items.items()]
-heapq.heapify(minheap)
-three = heapq.nsmallest(3, minheap)
-print(math.prod(int(x) for _, x in three))
+for x in items:
+    items[x] *= -1
+three = [x for x, _ in items.most_common(3)]
+print(math.prod(int(x) for x in three))
